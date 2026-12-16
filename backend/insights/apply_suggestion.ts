@@ -184,15 +184,14 @@ async function applyDietNutrition(userId: string, data: Record<string, any>): Pr
 async function applyDoctorsOrders(userId: string, data: Record<string, any>): Promise<void> {
   if (data.medication || data.name) {
     await db.exec`
-      INSERT INTO wellness_doctors_orders 
-        (user_id, order_type, description, medication_name, dosage, frequency, active)
+      INSERT INTO doctors_orders 
+        (user_id, medication_name, dosage, frequency, notes, active)
       VALUES (
         ${userId},
-        'medication',
-        ${data.description || `${data.medication || data.name} - ${data.dosage || ''} ${data.frequency || ''}`},
         ${data.medication || data.name},
         ${data.dosage || null},
         ${data.frequency || 'daily'},
+        ${data.description || null},
         true
       )
     `;

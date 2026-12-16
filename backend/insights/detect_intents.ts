@@ -52,7 +52,7 @@ async function getRoutineCompletion(userId: string): Promise<RoutineCompletion> 
 
   const doctorsOrders = await db.queryRow<{ count: number }>`
     SELECT COUNT(*) as count
-    FROM wellness_doctors_orders
+    FROM doctors_orders
     WHERE user_id = ${userId} AND active = true
   `;
 

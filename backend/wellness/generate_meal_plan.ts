@@ -30,7 +30,8 @@ async function callAI(prompt: string): Promise<string> {
   });
 
   if (!response.ok) {
-    throw new Error(`AI API error: ${response.statusText}`);
+    const errBody = await response.text().catch(() => "(unreadable)");
+    throw new Error(`AI API error: ${response.status} ${response.statusText} — ${errBody}`);
   }
 
   const data: any = await response.json();
